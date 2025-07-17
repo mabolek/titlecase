@@ -2,7 +2,7 @@
 
 $EM_CONF[$_EXTKEY] = [
     'title' => 'Title Case for Headings and Titles',
-    'description' => 'Title case capitalization button for heading and title fields.',
+    'description' => 'Title case capitalization button for heading and title fields using PHP\'s built-in functionality.',
     'category' => 'module',
     'state' => 'stable',
     'author' => 'Mathias Bolt Lesniak',
