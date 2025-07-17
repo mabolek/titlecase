@@ -1,8 +1,8 @@
 <?php
 
 $EM_CONF[$_EXTKEY] = [
-    'title' => 'Title Case Integration',
-    'description' => 'Integration with capitalizemytitle.com for title case.',
+    'title' => 'Title Case for Headings and Titles',
+    'description' => 'Title case capitalization button for heading and title fields.',
     'category' => 'module',
     'state' => 'stable',
     'author' => 'Mathias Bolt Lesniak',
