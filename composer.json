@@ -1,7 +1,6 @@
 {
   "name": "mabolek/titlecase",
-  "description": "",
-  "minimum-stability": "stable",
+  "description": "Title Case for Headings and Titles - Title case capitalization button for heading and title fields.",
   "license": "GPL-2.0-or-later",
   "type": "typo3-cms-extension",
   "authors": [
@@ -11,7 +10,8 @@
     }
   ],
   "require": {
-
+    "mabolek/highlevel": "@dev",
+    "typo3/cms-core": "^14.3"
   },
   "autoload": {
     "psr-4": {
@@ -20,7 +20,11 @@
   },
   "extra": {
     "typo3/cms": {
-      "extension-key": "titlecase"
+      "extension-key": "titlecase",
+      "version": "0.1.0",
+      "Package": {
+        "providesPackages": {}
+      }
     }
   }
 }
