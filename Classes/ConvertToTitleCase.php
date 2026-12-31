@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace Mabolek\TitleCase;
 
+use Mabolek\Highlevel\Context\FieldContext;
 use Mabolek\Highlevel\Integration\FieldButton\FieldButton;
 use Mabolek\Highlevel\Settings\ExtensionSetting;
+use Mabolek\Highlevel\Value\Transform\ChangeCase;
+use Mabolek\Highlevel\Value\Transform\Option\LetterCase;
 use Mabolek\Highlevel\Value\YamlValue;
 
 #[FieldButton(new ExtensionSetting('titlecase', 'tablesAndFields'), label: 'Convert to Title Case', confirm: false)]
@@ -23,7 +26,7 @@ final readonly class ConvertToTitleCase
     ) {
     }
 
-    public function __invoke(string $value): string
+    public function __invoke(string $value, FieldContext $context): string
     {
         $words = explode(' ', $value);
         $filled = array_keys(array_filter($words, static fn(string $word): bool => $word !== ''));
@@ -34,28 +37,28 @@ final readonly class ConvertToTitleCase
         foreach ($words as $index => $word) {
             $alwaysUppercase = $afterColon || $index === $first || $index === $last;
             $afterColon = str_ends_with($word, ':');
-            $words[$index] = $this->convertWord($word, $alwaysUppercase);
+
+            if (!$this->isName($word)) {
+                $case = $alwaysUppercase || !$this->isLowercase($word) ? LetterCase::Capitalize : LetterCase::Lower;
+
+                // The same as "!ChangeCase" in YAML
+                $words[$index] = (new ChangeCase($word, $case))->resolve($context);
+            }
         }
 
         return implode(' ', $words);
     }
 
-    private function convertWord(string $word, bool $alwaysUppercase): string
+    /**
+     * Names, versions, and addresses stay as they are: TYPO3, iPhone, v14, example.com, me@example.com
+     */
+    private function isName(string $word): bool
     {
-        // Leave names, versions, and addresses alone: TYPO3, iPhone, v14, example.com, me@example.com
-        if (preg_match('/\d|\p{L}\p{Lu}|\p{L}[.\/@]\p{L}/u', $word) === 1) {
-            return $word;
-        }
+        return preg_match('/\d|\p{L}\p{Lu}|\p{L}[.\/@]\p{L}/u', $word) === 1;
+    }
 
-        if (!$alwaysUppercase && in_array(mb_strtolower(trim($word, '.,;:!?()"')), $this->lowercase, true)) {
-            return mb_strtolower($word);
-        }
-
-        // The first letter of the word, and of each part of a hyphenated word
-        return (string)preg_replace_callback(
-            '/(^[^\p{L}]*|-)(\p{L})/u',
-            static fn(array $match): string => $match[1] . mb_strtoupper($match[2]),
-            $word
-        );
+    private function isLowercase(string $word): bool
+    {
+        return in_array(mb_strtolower(trim($word, '.,;:!?()"')), $this->lowercase, true);
     }
 }
