@@ -11,7 +11,11 @@ use Mabolek\Highlevel\Value\Transform\Option\LetterCase;
 use Mabolek\Highlevel\Value\ValueTransformer;
 use Mabolek\Highlevel\Value\YamlValue;
 
-#[FieldButton(new ExtensionSetting('titlecase', 'tablesAndFields'), label: 'Convert to Title Case', confirm: false)]
+#[FieldButton(
+    new ExtensionSetting('titlecase', 'tablesAndFields'),
+    label: 'LLL:EXT:titlecase/Resources/Private/Language/locallang.xlf:convertToTitleCase',
+    confirm: false,
+)]
 #[YamlValue('TitleCase')]
 final readonly class ConvertToTitleCase implements ValueTransformer
 {

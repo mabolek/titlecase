@@ -1,2 +1,2 @@
-# cat=Fields; type=string; label=Enable for fields: Comma-separated list of "table.field". "*" can replace either table or field, but is only applied to input and text field types.
+# cat=Fields; type=string; label=LLL:EXT:titlecase/Resources/Private/Language/locallang.xlf:setting.tablesAndFields
 tablesAndFields = tt_content.header, tt_content.subheader, pages.title, pages.subtitle, pages.nav_title, pages.seo_title, pages.og_title, pages.twitter_title

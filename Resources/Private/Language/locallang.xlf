@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="EXT:titlecase/Resources/Private/Language/locallang.xlf" date="2027-01-01T12:00:00Z" product-name="titlecase">
+        <body>
+            <trans-unit id="convertToTitleCase">
+                <source>Convert to Title Case</source>
+            </trans-unit>
+            <trans-unit id="setting.tablesAndFields">
+                <source>Enable for fields: Comma-separated list of "table.field". "*" can replace either table or field, but is only applied to input and text field types.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
