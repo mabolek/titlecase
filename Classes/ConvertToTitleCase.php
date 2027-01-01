@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace Mabolek\TitleCase;
 
-use Mabolek\Highlevel\Context\FieldContext;
 use Mabolek\Highlevel\Integration\FieldButton\FieldButton;
 use Mabolek\Highlevel\Settings\ExtensionSetting;
 use Mabolek\Highlevel\Value\Transform\ChangeCase;
 use Mabolek\Highlevel\Value\Transform\Option\LetterCase;
+use Mabolek\Highlevel\Value\ValueTransformer;
 use Mabolek\Highlevel\Value\YamlValue;
 
 #[FieldButton(new ExtensionSetting('titlecase', 'tablesAndFields'), label: 'Convert to Title Case', confirm: false)]
 #[YamlValue('TitleCase')]
-final readonly class ConvertToTitleCase
+final readonly class ConvertToTitleCase implements ValueTransformer
 {
     /**
      * @param list<string> $lowercase Words that stay lowercase unless they are first, last, or follow a colon
@@ -26,7 +26,7 @@ final readonly class ConvertToTitleCase
     ) {
     }
 
-    public function __invoke(string $value, FieldContext $context): string
+    public function __invoke(string $value): string
     {
         $words = explode(' ', $value);
         $filled = array_keys(array_filter($words, static fn(string $word): bool => $word !== ''));
@@ -42,7 +42,7 @@ final readonly class ConvertToTitleCase
                 $case = $alwaysUppercase || !$this->isLowercase($word) ? LetterCase::Capitalize : LetterCase::Lower;
 
                 // The same as "!ChangeCase" in YAML
-                $words[$index] = (new ChangeCase($word, $case))->resolve($context);
+                $words[$index] = (new ChangeCase($case))($word);
             }
         }
 
