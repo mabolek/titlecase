@@ -3,28 +3,76 @@
   "description": "Title Case for Headings and Titles - Title case capitalization button for heading and title fields.",
   "license": "GPL-2.0-or-later",
   "type": "typo3-cms-extension",
+  "keywords": [
+    "typo3",
+    "TYPO3 CMS",
+    "title case"
+  ],
   "authors": [
     {
       "name": "Mathias Bolt Lesniak",
       "email": "git@mabolek.dev"
     }
   ],
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "https://github.com/mabolek/highlevel"
+    }
+  ],
   "require": {
-    "mabolek/highlevel": "@dev",
-    "typo3/cms-core": "^14.3"
+    "php": "^8.2",
+    "mabolek/highlevel": "^0.1",
+    "typo3/cms-core": "^14.3.11"
   },
+  "require-dev": {
+    "friendsofphp/php-cs-fixer": "^3.65",
+    "phpstan/phpstan": "^2.1.39",
+    "phpunit/phpunit": "^11.5",
+    "typo3/coding-standards": "^0.8.0",
+    "typo3/testing-framework": "^9.5.0"
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
   "autoload": {
     "psr-4": {
       "Mabolek\\TitleCase\\": "Classes/"
     }
   },
+  "autoload-dev": {
+    "psr-4": {
+      "Mabolek\\TitleCase\\Tests\\": "Tests/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "typo3/class-alias-loader": true,
+      "typo3/cms-composer-installers": true
+    },
+    "sort-packages": true,
+    "vendor-dir": ".Build/vendor"
+  },
   "extra": {
     "typo3/cms": {
       "extension-key": "titlecase",
-      "version": "0.1.0",
       "Package": {
         "providesPackages": {}
-      }
+      },
+      "app-dir": ".Build",
+      "web-dir": ".Build/public"
+    },
+    "branch-alias": {
+      "dev-main": "0.1.x-dev"
     }
+  },
+  "scripts": {
+    "ci:php:cs-fixer": "php-cs-fixer fix --config .php-cs-fixer.php -v --dry-run --using-cache no --diff",
+    "ci:php:stan": "phpstan analyse --no-progress",
+    "ci:static": [
+      "@ci:php:cs-fixer",
+      "@ci:php:stan"
+    ],
+    "ci:tests": "phpunit -c Build/phpunit/UnitTests.xml",
+    "fix:php": "php-cs-fixer fix --config .php-cs-fixer.php"
   }
 }
